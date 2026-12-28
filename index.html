@@ -3,77 +3,196 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d1117">
-    <title>تست دامنه</title>
+    <meta name="theme-color" content="#000080">
+    <link rel="icon" href="data:,">
+    <title>یک چیز جالب!</title>
     <style>
       :root {
-        color-scheme: dark;
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-        background: #0d1117;
-        color: #e6edf3;
+        color-scheme: light;
+        font-family: Tahoma, Arial, sans-serif;
+        color: #000080;
+        background: #008080;
+      }
+
+      * {
+        box-sizing: border-box;
       }
 
       body {
-        box-sizing: border-box;
         min-height: 100vh;
         margin: 0;
         display: grid;
         place-items: center;
         padding: 24px;
+        background-color: #008080;
+        background-image:
+          radial-gradient(#ffffff 1px, transparent 1px),
+          radial-gradient(#c0c0c0 1px, transparent 1px);
+        background-position: 0 0, 10px 10px;
+        background-size: 20px 20px;
       }
 
       main {
         width: min(100%, 560px);
-        padding: 40px;
-        border: 1px solid #30363d;
-        border-radius: 16px;
-        background: #161b22;
+        overflow: hidden;
+        border: 3px ridge #ffffff;
+        background: #c0c0c0;
+        box-shadow: 8px 8px 0 #00000066;
         text-align: center;
       }
 
-      .status {
-        display: inline-block;
-        margin-bottom: 12px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        background: #1f3d2c;
-        color: #7ee787;
+      .title-bar {
+        padding: 12px 16px;
+        color: #ffffff;
+        background: linear-gradient(90deg, #000080, #1084d0);
+        font-weight: bold;
+        text-align: right;
+      }
+
+      .content {
+        padding: 30px 24px 34px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #800080;
         font-size: 14px;
+        font-weight: bold;
       }
 
       h1 {
-        margin: 8px 0;
-        font-size: clamp(28px, 6vw, 40px);
+        margin: 0;
+        font-size: clamp(26px, 7vw, 38px);
+        text-shadow: 2px 2px #ffffff;
       }
 
-      p {
-        color: #8b949e;
-        line-height: 1.8;
+      .intro {
+        margin: 14px 0 24px;
+        line-height: 1.9;
       }
 
-      code {
-        display: inline-block;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-        direction: ltr;
-        color: #79c0ff;
-        font-size: 16px;
+      .display {
+        min-height: 174px;
+        display: grid;
+        place-items: center;
+        margin: 0 0 22px;
+        border: 3px inset #ffffff;
+        background: #000000;
+        color: #00ff00;
+        font-family: "Courier New", monospace;
+      }
+
+      #countdown {
+        font-size: clamp(88px, 25vw, 132px);
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      #emoji {
+        font-family: system-ui, sans-serif;
+        font-size: clamp(92px, 27vw, 148px);
+        line-height: 1;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      button {
+        min-width: 150px;
+        padding: 12px 28px;
+        border: 3px outset #ffffff;
+        background: #c0c0c0;
+        color: #000000;
+        font: bold 20px Tahoma, Arial, sans-serif;
+        cursor: pointer;
+      }
+
+      button:active {
+        border-style: inset;
+      }
+
+      button:focus-visible {
+        outline: 3px dashed #000080;
+        outline-offset: 4px;
+      }
+
+      button:disabled {
+        cursor: wait;
+        color: #555555;
+      }
+
+      .footer {
+        margin: 20px 0 0;
+        color: #555555;
+        font-size: 12px;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #emoji:not([hidden]) {
+          animation: pop-in 500ms ease-out both;
+        }
+
+        @keyframes pop-in {
+          from {
+            opacity: 0;
+            transform: scale(0.35) rotate(-12deg);
+          }
+
+          to {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+          }
+        }
       }
     </style>
   </head>
   <body>
     <main>
-      <span class="status">صفحه با موفقیت بارگذاری شد</span>
-      <h1>دامنه متصل است</h1>
-      <p>این صفحه برای بررسی اتصال دامنه و HTTPS ساخته شده است.</p>
-      <p>میزبان فعلی:</p>
-      <code id="host">در حال بررسی…</code>
-      <p id="https-status"></p>
+      <div class="title-bar">✦ وب‌سایت خیلی خفن ✦</div>
+      <div class="content">
+        <p class="eyebrow">به سال ۲۰۰۰ خوش اومدی!</p>
+        <h1>یه سورپرایز داریم</h1>
+        <p class="intro">روی دکمه بزن و تا رسیدن سورپرایز با ما بشمار.</p>
+        <div class="display" aria-live="polite" aria-atomic="true">
+          <span id="countdown" hidden></span>
+          <span id="emoji" hidden>🫪</span>
+          <span id="display-message">آماده‌ای؟</span>
+        </div>
+        <button id="start-button" type="button">Start</button>
+        <p class="footer">بهترین تجربه با اینترنت پرسرعتِ ۵۶K!</p>
+      </div>
     </main>
     <script>
-      document.getElementById("host").textContent = window.location.host || "localhost";
-      document.getElementById("https-status").textContent =
-        window.location.protocol === "https:" ? "اتصال امن HTTPS برقرار است." : "این اتصال از HTTPS استفاده نمی‌کند.";
+      const startButton = document.getElementById("start-button");
+      const countdown = document.getElementById("countdown");
+      const emoji = document.getElementById("emoji");
+      const displayMessage = document.getElementById("display-message");
+      let timer;
+
+      startButton.addEventListener("click", () => {
+        window.clearInterval(timer);
+        let seconds = 10;
+
+        startButton.disabled = true;
+        countdown.textContent = seconds;
+        countdown.hidden = false;
+        emoji.hidden = true;
+        displayMessage.hidden = true;
+
+        timer = window.setInterval(() => {
+          if (seconds === 0) {
+            window.clearInterval(timer);
+            countdown.hidden = true;
+            emoji.hidden = false;
+            startButton.disabled = false;
+            return;
+          }
+
+          seconds -= 1;
+          countdown.textContent = seconds;
+        }, 1000);
+      });
     </script>
   </body>
 </html>
