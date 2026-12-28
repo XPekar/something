@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1117">
+    <title>تست دامنه</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0d1117;
+        color: #e6edf3;
+      }
+
+      body {
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(100%, 560px);
+        padding: 40px;
+        border: 1px solid #30363d;
+        border-radius: 16px;
+        background: #161b22;
+        text-align: center;
+      }
+
+      .status {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #1f3d2c;
+        color: #7ee787;
+        font-size: 14px;
+      }
+
+      h1 {
+        margin: 8px 0;
+        font-size: clamp(28px, 6vw, 40px);
+      }
+
+      p {
+        color: #8b949e;
+        line-height: 1.8;
+      }
+
+      code {
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        direction: ltr;
+        color: #79c0ff;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="status">صفحه با موفقیت بارگذاری شد</span>
+      <h1>دامنه متصل است</h1>
+      <p>این صفحه برای بررسی اتصال دامنه و HTTPS ساخته شده است.</p>
+      <p>میزبان فعلی:</p>
+      <code id="host">در حال بررسی…</code>
+      <p id="https-status"></p>
+    </main>
+    <script>
+      document.getElementById("host").textContent = window.location.host || "localhost";
+      document.getElementById("https-status").textContent =
+        window.location.protocol === "https:" ? "اتصال امن HTTPS برقرار است." : "این اتصال از HTTPS استفاده نمی‌کند.";
+    </script>
+  </body>
+</html>
